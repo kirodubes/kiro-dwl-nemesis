@@ -6,14 +6,17 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 ## 2026.12.03
 
 ### What Changed
+- **The new ohmychadwm keys** (MASTER_TODO P2 "Wayland keybindings", twin first): 8 (super+K is focusstack, super+shift+F/M are layouts here) new binds, only where free, never overwriting: super+shift+B/N browser, editor; super+ctrl+A volume control; super+ctrl+shift+A AI agent (`claude` in alacritty); super+ctrl+L lock; alt+volume keys 1%; XF86AudioMicMute. `keybindings.txt` updated.
 - New testing twin `kiro-dwl-nemesis` (opt-in, not on any ISO), cloned with full history from
   production `665a808`. First change: a user without the edition's config (made before it was installed, or a
   deleted folder) gets it at login; before, dwl then starts without its autostart script: no bar, no wallpaper.
 
 ### Technical Details
+- Keys: both `config.h` copies (the compiled one and the skel copy `kiro-dwl-rebuild` uses); shifted letters as upper-case keysyms (`XKB_KEY_A/B/N`), since dwl matches the shifted keysym; compile-checked against wlroots0.18. Lock = `loginctl lock-session`, so hypridle runs its lock_cmd (hyprlock); mic and volume through `wpctl`, like the existing audio keys.
 - `bin/kiro-dwl-session` calls `kiro-seed-config .config/dwl` (kiro-system-files, guarded) before `exec dwl`.
 
 ### Files Modified
+- `config.h`, `etc/skel/.config/dwl/config.h`, `etc/skel/.config/dwl/keybindings.txt`
 - `bin/kiro-dwl-session`
 - `CLAUDE.md`, `README.md`, `CHANGELOG.md`
 
