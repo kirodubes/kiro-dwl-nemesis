@@ -6,7 +6,7 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 ## 2026.12.03
 
 ### What Changed
-- **The new ohmychadwm keys** (MASTER_TODO P2 "Wayland keybindings", twin first): 8 (super+K is focusstack, super+shift+F/M are layouts here) new binds, only where free, never overwriting: super+shift+B/N browser, editor; super+ctrl+A volume control; super+ctrl+shift+A AI agent (`claude` in alacritty); super+ctrl+L lock; alt+volume keys 1%; XF86AudioMicMute. `keybindings.txt` updated.
+- **The new ohmychadwm keys** (MASTER_TODO P2 "Wayland keybindings", twin first): 8 (super+K is focusstack, super+shift+F/M are layouts here) new binds, only where free, never overwriting: super+shift+B/N browser, editor; super+ctrl+A volume control; super+ctrl+shift+A AI agent (`claude` in alacritty); super+ctrl+L lock; alt+volume keys 1%; XF86AudioMicMute. `keybindings.txt` updated. Tested on picard with real key presses (a uinput keyboard, so through the compositor's own `us,be` keymap) as a second user: all 8 pass.
 - New testing twin `kiro-dwl-nemesis` (opt-in, not on any ISO), cloned with full history from
   production `665a808`. First change: a user without the edition's config (made before it was installed, or a
   deleted folder) gets it at login; before, dwl then starts without its autostart script: no bar, no wallpaper.
