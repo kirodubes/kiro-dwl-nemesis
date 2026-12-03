@@ -3,6 +3,20 @@
 All notable changes to **kiro-dwl** are documented here.
 Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
+## 2026.12.03
+
+### What Changed
+- New testing twin `kiro-dwl-nemesis` (opt-in, not on any ISO), cloned with full history from
+  production `665a808`. First change: a user without the edition's config (made before it was installed, or a
+  deleted folder) gets it at login; before, dwl then starts without its autostart script: no bar, no wallpaper.
+
+### Technical Details
+- `bin/kiro-dwl-session` calls `kiro-seed-config .config/dwl` (kiro-system-files, guarded) before `exec dwl`.
+
+### Files Modified
+- `bin/kiro-dwl-session`
+- `CLAUDE.md`, `README.md`, `CHANGELOG.md`
+
 ## 2026.10.10
 
 ### What Changed

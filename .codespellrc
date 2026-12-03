@@ -1,0 +1,3 @@
+[codespell]
+# CHANGELOG 2026 quotes dwl upstream typo fixes on purpose (proccess -> process, recieve -> receive).
+ignore-words-list = proccess,recieve

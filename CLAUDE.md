@@ -1,5 +1,16 @@
 # kiro-dwl — Claude project instructions
 
+**This is kiro-dwl-nemesis, the testing twin of `~/KIRO/kiro-dwl`** (cloned with full history from production `665a808`,
+2026-12-03). Package `kiro-dwl-nemesis` (recipe `~/KIRO-PKG-BUILD-APPS/kiro-dwl-nemesis`, flow `flow-kiro-dwl-nemesis`,
+nemesis_repo) provides/conflicts `kiro-dwl`: an opt-in swap, never on an ISO list. Every change to this edition is
+tested here first (Erik, 2026-12-03: a `-nemesis` twin for every tiling WM). **Hold:** nothing goes to production
+until Erik promotes all KiroTux ISOs at once, after considerable testing.
+
+**Sync production → twin before every flow:** `git fetch production && git merge production/main` (remote
+`production` = `~/KIRO/kiro-dwl`). **Differs from production:** `bin/kiro-dwl-session` calls `kiro-seed-config .config/dwl` (kiro-system-files, guarded) before `exec dwl`. Study: Kiro-HQ
+`STUDIES/TWM-CONFIG-FOLDER-STUDY.md`; test plan `Kirotux/TWM-TWINS-TESTPLAN.md`. **Break test** every round:
+`~/.bin/kirotux-break-test.sh --host <box-ip> kiro-dwl-nemesis`.
+
 ## Overview
 Package for the **Kiro dwl edition** — the suckless "dwm-for-Wayland" member of the KIROTUX Wayland
 line, the Wayland sibling of ohmychadwm/chadwm. Public, open-core, shipped via `nemesis_repo`. Full

@@ -23,4 +23,8 @@ export QT_QPA_PLATFORM="wayland;xcb"
 export GDK_BACKEND="wayland,x11,*"
 
 # Prefer a user-rebuilt dwl (kiro-dwl-rebuild → ~/.local/bin/dwl) if present.
+# A user made before this edition was installed has no config: kiro-seed-config (kiro-system-files) copies it
+# from /etc/skel when missing; guarded, since this package does not depend on kiro-system-files.
+[ -x /usr/local/bin/kiro-seed-config ] && /usr/local/bin/kiro-seed-config .config/dwl || true
+
 exec dwl -s "$HOME/.config/dwl/autostart.sh"

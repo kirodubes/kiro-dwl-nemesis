@@ -1,5 +1,7 @@
 # kiro-dwl
 
+> **Testing twin** of [kiro-dwl](https://github.com/kirodubes/kiro-dwl): installs instead of it (`provides`/`conflicts`) to test changes before they reach the released edition. Not for daily use.
+
 The **suckless Wayland edition** of Kiro — dwl ("dwm for Wayland"), the Wayland sibling of Erik's
 ohmychadwm/chadwm line (sibling to [kiro-hyprland](https://github.com/kirodubes/kiro-hyprland)).
 
