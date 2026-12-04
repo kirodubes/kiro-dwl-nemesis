@@ -8,13 +8,19 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 ### What Changed
 - Login screen: the session is now called "Kiro Dwl" (was "Kiro dwl"), so every Kiro tiling WM reads "Kiro <Name>"
   with one capitalisation rule in the SDDM list.
+- The bar shows its icons again: a speaker before the volume, a battery before the charge and a clock before
+  the time. They were never there: since the first version the status line had plain spaces where the icons belong.
 
 ### Technical Details
 - `usr/share/wayland-sessions/dwl.desktop`: only the `Name=` line changed; the file name stays,
   so SDDM's remembered last session still matches.
+- `status.sh`: Nerd Font v3 glyphs U+F057E (md-volume_high), U+F0079 (md-battery), U+F0150 (md-clock_outline),
+  written with Python `chr()` (edit tools drop these glyphs, the likely cause of the blank spots in 8a1730d).
+  dwlb draws them with `JetBrainsMono Nerd Font`, which the recipe now depends on (`ttf-jetbrains-mono-nerd`).
 
 ### Files Modified
 - `usr/share/wayland-sessions/dwl.desktop`
+- `etc/skel/.config/dwl/status.sh`
 
 ## 2026.12.03
 

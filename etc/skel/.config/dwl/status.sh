@@ -21,8 +21,8 @@
 while true; do
     vol="$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null | awk '{printf "%d%%", $2*100}')"
     bat="$(cat /sys/class/power_supply/BAT0/capacity 2>/dev/null)"
-    [ -n "$bat" ] && bat=" $bat%" || bat=""
+    [ -n "$bat" ] && bat="   󰁹 $bat%" || bat=""
     clk="$(date +'%a %d %b  %H:%M')"
-    dwlb -status all "  ${vol}${bat}   ${clk}  " 2>/dev/null || true
+    dwlb -status all "  󰕾 ${vol}${bat}   󰅐 ${clk}  " 2>/dev/null || true
     sleep 5
 done
