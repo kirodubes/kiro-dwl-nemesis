@@ -1,5 +1,5 @@
 [Desktop Entry]
-Name=Kiro dwl
+Name=Kiro Dwl
 Comment=Kiro suckless Wayland edition (dwl, dwm-for-Wayland)
 Exec=kiro-dwl-session
 Type=Application

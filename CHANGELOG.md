@@ -3,6 +3,19 @@
 All notable changes to **kiro-dwl** are documented here.
 Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
+## 2026.12.04
+
+### What Changed
+- Login screen: the session is now called "Kiro Dwl" (was "Kiro dwl"), so every Kiro tiling WM reads "Kiro <Name>"
+  with one capitalisation rule in the SDDM list.
+
+### Technical Details
+- `usr/share/wayland-sessions/dwl.desktop`: only the `Name=` line changed; the file name stays,
+  so SDDM's remembered last session still matches.
+
+### Files Modified
+- `usr/share/wayland-sessions/dwl.desktop`
+
 ## 2026.12.03
 
 ### What Changed
