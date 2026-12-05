@@ -38,7 +38,6 @@ static int log_level = WLR_ERROR;
 
 static const Rule rules[] = {
 	/* app_id                 title   tags mask   isfloating   monitor */
-	{ "pavucontrol",          NULL,   0,          1,           -1 },
 	{ "blueman-manager",      NULL,   0,          1,           -1 },
 	{ "nm-connection-editor", NULL,   0,          1,           -1 },
 	{ "mpv",                  NULL,   0,          1,           -1 },
