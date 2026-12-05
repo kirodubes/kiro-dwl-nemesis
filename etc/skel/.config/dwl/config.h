@@ -58,10 +58,12 @@ static const MonitorRule monrules[] = {
 	{ NULL,   0.55f, 1,      1,    &layouts[0], WL_OUTPUT_TRANSFORM_NORMAL, -1, -1 },
 };
 
-/* keyboard — US + Belgian (US default; matches the rest of the Kiro line), Caps = Compose */
+/* keyboard — left empty on purpose: libxkbcommon then reads XKB_DEFAULT_LAYOUT / _VARIANT / _OPTIONS, which
+ * kiro-dwl-session exports from the layout picked in the installer (/etc/vconsole.conf), else US + Belgian with
+ * Alt+Shift to switch and Caps = Compose. Set a layout here (and rebuild) to override that. */
 static const struct xkb_rule_names xkb_rules = {
-	.layout = "us,be",
-	.options = "grp:alt_shift_toggle,compose:caps",
+	.layout = NULL,
+	.options = NULL,
 };
 
 static const int repeat_rate  = 40;
@@ -232,6 +234,19 @@ static const Key keys[] = {
 	TAGKEYS(          XKB_KEY_7, XKB_KEY_ampersand,                     6),
 	TAGKEYS(          XKB_KEY_8, XKB_KEY_asterisk,                      7),
 	TAGKEYS(          XKB_KEY_9, XKB_KEY_parenleft,                     8),
+	/* Belgian AZERTY: the unshifted digit keys give & é " ' ( § è ! ç, Shift gives the digit. dwl compares the
+	 * full modifier set (Shift included), so these never clash with the QWERTY entries above. */
+	TAGKEYS(          XKB_KEY_ampersand,   XKB_KEY_1,                         0),
+	TAGKEYS(          XKB_KEY_eacute,      XKB_KEY_2,                         1),
+	TAGKEYS(          XKB_KEY_quotedbl,    XKB_KEY_3,                         2),
+	TAGKEYS(          XKB_KEY_apostrophe,  XKB_KEY_4,                         3),
+	TAGKEYS(          XKB_KEY_parenleft,   XKB_KEY_5,                         4),
+	TAGKEYS(          XKB_KEY_section,     XKB_KEY_6,                         5),
+	TAGKEYS(          XKB_KEY_egrave,      XKB_KEY_7,                         6),
+	TAGKEYS(          XKB_KEY_exclam,      XKB_KEY_8,                         7),
+	TAGKEYS(          XKB_KEY_ccedilla,    XKB_KEY_9,                         8),
+	{ MODKEY,                    XKB_KEY_agrave,      view,             {.ui = ~0} },
+	{ MODKEY|WLR_MODIFIER_SHIFT, XKB_KEY_0,           tag,              {.ui = ~0} },
 
 	/* ── VT switching (do not remove) ── */
 #define CHVT(n) { WLR_MODIFIER_CTRL|WLR_MODIFIER_ALT,XKB_KEY_XF86Switch_VT_##n, chvt, {.ui = (n)} }

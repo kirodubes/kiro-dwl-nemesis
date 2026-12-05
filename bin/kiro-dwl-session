@@ -27,4 +27,12 @@ export GDK_BACKEND="wayland,x11,*"
 # from /etc/skel when missing; guarded, since this package does not depend on kiro-system-files.
 [ -x /usr/local/bin/kiro-seed-config ] && /usr/local/bin/kiro-seed-config .config/dwl || true
 
+# Keyboard layout picked in the installer (Calamares writes XKBLAYOUT/XKBVARIANT to /etc/vconsole.conf). config.h
+# leaves the layout empty, so libxkbcommon takes these; without an installer choice (live ISO): US + Belgian.
+kb_layout=$(sed -n 's/^XKBLAYOUT="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' /etc/vconsole.conf 2>/dev/null | head -n1)
+kb_variant=$(sed -n 's/^XKBVARIANT="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' /etc/vconsole.conf 2>/dev/null | head -n1)
+export XKB_DEFAULT_LAYOUT="${kb_layout:-us,be}"
+[ -n "$kb_variant" ] && export XKB_DEFAULT_VARIANT="$kb_variant"
+export XKB_DEFAULT_OPTIONS="grp:alt_shift_toggle,compose:caps"
+
 exec dwl -s "$HOME/.config/dwl/autostart.sh"

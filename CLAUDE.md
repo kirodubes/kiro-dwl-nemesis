@@ -7,7 +7,7 @@ tested here first (Erik, 2026-12-03: a `-nemesis` twin for every tiling WM). **H
 until Erik promotes all KiroTux ISOs at once, after considerable testing.
 
 **Sync production → twin before every flow:** `git fetch production && git merge production/main` (remote
-`production` = `~/KIRO/kiro-dwl`). **Differs from production:** `bin/kiro-dwl-session` calls `kiro-seed-config .config/dwl` (kiro-system-files, guarded) before `exec dwl`. Study: Kiro-HQ
+`production` = `~/KIRO/kiro-dwl`). **Differs from production:** `bin/kiro-dwl-session` calls `kiro-seed-config .config/dwl` (kiro-system-files, guarded) before `exec dwl`. Also (2026-12-05): `config.h` leaves the xkb layout empty and the session exports `XKB_DEFAULT_*` from the installer choice (`/etc/vconsole.conf`); AZERTY `TAGKEYS` added. Study: Kiro-HQ
 `STUDIES/TWM-CONFIG-FOLDER-STUDY.md`; test plan `Kirotux/TWM-TWINS-TESTPLAN.md`. **Break test** every round:
 `~/.bin/kirotux-break-test.sh --host <box-ip> kiro-dwl-nemesis`.
 

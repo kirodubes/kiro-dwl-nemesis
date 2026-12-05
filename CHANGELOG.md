@@ -3,6 +3,18 @@
 All notable changes to **kiro-dwl** are documented here.
 Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
+## 2026.12.05
+
+### What Changed
+- **The keyboard layout picked in the installer is used.** Before, the edition always started on US + Belgian (`us,be`), so a user who picked e.g. Belgian or German in Calamares typed US until Alt+Shift. Also, on Belgian AZERTY Super+1..9 now switch tags (the unshifted digit keys give & é " … there).
+
+### Technical Details
+- `config.h` (and the skel copy) leave `xkb_rules` empty, so libxkbcommon reads `XKB_DEFAULT_LAYOUT/_VARIANT/_OPTIONS`; `kiro-dwl-session` exports them from `/etc/vconsole.conf` (`XKBLAYOUT`/`XKBVARIANT`, written by Calamares), else `us,be` with `grp:alt_shift_toggle,compose:caps`.
+- Extra `TAGKEYS` with the AZERTY keysyms (`ampersand eacute …`, Shift = the digit) + `agrave` for all tags. dwl compares the full modifier set, Shift included, so they never clash with the QWERTY entries.
+
+### Files Modified
+- `bin/kiro-dwl-session`, `config.h`, `etc/skel/.config/dwl/config.h`
+
 ## 2026.12.04
 
 ### What Changed
