@@ -21,7 +21,6 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
 ### Files Modified
 - `bin/kiro-dwl-session`, `config.h`, `etc/skel/.config/dwl/config.h`, `etc/skel/.config/dwl/keybindings.txt`
-- , , 
 
 ## 2026.12.04
 
