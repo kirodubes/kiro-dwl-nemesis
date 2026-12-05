@@ -176,8 +176,8 @@ static const Key keys[] = {
 	{ MODKEY|WLR_MODIFIER_CTRL,     XKB_KEY_s,          spawn,            SHCMD("kiro-keybindings") },
 	/* Keys from ohmychadwm (2026-12-03, twin first). Added only where free: super+K (focusstack),
 	 * super+shift+F and super+shift+M (layouts) stay. Shifted letters are upper-case keysyms.
-	 * Lock goes through hypridle (autostart.sh), so its lock_cmd (hyprlock) runs. */
-	{ MODKEY|WLR_MODIFIER_CTRL,       XKB_KEY_l,          spawn,            SHCMD("loginctl lock-session") },
+	 * super+ctrl+L opens the lock-screen wallpaper picker, never locks (Erik, 2026-12-05). */
+	{ MODKEY|WLR_MODIFIER_CTRL,       XKB_KEY_l,          spawn,            SHCMD("archlinux-betterlockscreen") },
 	{ MODKEY|WLR_MODIFIER_CTRL,       XKB_KEY_a,          spawn,            SHCMD("pavucontrol") },
 	{ MODKEY|WLR_MODIFIER_CTRL|WLR_MODIFIER_SHIFT,XKB_KEY_A,          spawn,            SHCMD("alacritty -e claude") },
 	{ MODKEY|WLR_MODIFIER_SHIFT,      XKB_KEY_B,          spawn,            SHCMD("firefox") },

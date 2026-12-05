@@ -123,4 +123,4 @@
   ctrl + alt + K          Logout menu
   ctrl + alt + L          Logout settings
   ctrl + alt + R          Lockscreen wallpaper
-  super + ctrl + L        Lock screen (hyprlock)
+  super + ctrl + L        Lock-screen wallpaper (archlinux-betterlockscreen)
