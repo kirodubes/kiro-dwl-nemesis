@@ -8,6 +8,7 @@
   super + Return          Terminal
   super + T               Terminal
   ctrl + alt + Return     Terminal
+  ctrl + alt + T          Terminal
   super + shift + Return  File manager
   super + E               Code editor
   super + D               Launch apps (bemenu)

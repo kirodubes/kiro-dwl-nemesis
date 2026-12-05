@@ -7,13 +7,14 @@ Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
 ### What Changed
 - **The keyboard layout picked in the installer is used.** Before, the edition always started on US + Belgian (`us,be`), so a user who picked e.g. Belgian or German in Calamares typed US until Alt+Shift. Also, on Belgian AZERTY Super+1..9 now switch tags (the unshifted digit keys give & é " … there).
+- **Ctrl+Alt+T opens a terminal.** It was only in the skel copy of `config.h` (commit bb81cee), not in the repo-root `config.h` the binary is built from, so the key did nothing (Erik on picard).
 
 ### Technical Details
 - `config.h` (and the skel copy) leave `xkb_rules` empty, so libxkbcommon reads `XKB_DEFAULT_LAYOUT/_VARIANT/_OPTIONS`; `kiro-dwl-session` exports them from `/etc/vconsole.conf` (`XKBLAYOUT`/`XKBVARIANT`, written by Calamares), else `us,be` with `grp:alt_shift_toggle,compose:caps`.
 - Extra `TAGKEYS` with the AZERTY keysyms (`ampersand eacute …`, Shift = the digit) + `agrave` for all tags. dwl compares the full modifier set, Shift included, so they never clash with the QWERTY entries.
 
 ### Files Modified
-- `bin/kiro-dwl-session`, `config.h`, `etc/skel/.config/dwl/config.h`
+- `bin/kiro-dwl-session`, `config.h`, `etc/skel/.config/dwl/config.h`, `etc/skel/.config/dwl/keybindings.txt`
 
 ## 2026.12.04
 
