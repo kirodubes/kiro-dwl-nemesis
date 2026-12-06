@@ -3,6 +3,17 @@
 All notable changes to **kiro-dwl** are documented here.
 Format: one dated entry per day (`YYYY.MM.DD`), newest first.
 
+## 2026.12.06
+
+### What Changed
+- **Brightness keys only change the screen.** `brightnessctl` now runs with `-c backlight`. Without it, it takes the first device it finds, and on a PC without a screen backlight that is a keyboard LED (picard: the caps-lock light). Found by the new `bright:` check of the desktop test (2026-12-06, picard, en_US).
+
+### Technical Details
+- `config.h` and `etc/skel/.config/dwl/config.h`: `brightnessctl -c backlight set 5%±`.
+
+### Files Modified
+- `config.h`, `etc/skel/.config/dwl/config.h`
+
 ## 2026.12.05
 
 ### What Changed
